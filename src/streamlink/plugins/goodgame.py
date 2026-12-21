@@ -54,7 +54,7 @@ class GoodGame(Plugin):
             ),
         )
 
-    def _api_stream(self, channel):
+    def _fetch_stream(self, channel):
         return self.session.http.get(
             self._API_STREAM.format(channel=channel),
             acceptable_status=(200, 404),
@@ -103,7 +103,7 @@ class GoodGame(Plugin):
         else:
             channel = self.match["channel"]
 
-        result, *data = self._api_stream(channel)
+        result, *data = self._fetch_stream(channel)
         if result == "error":
             log.error(data[0] or "Unknown error")
             return
