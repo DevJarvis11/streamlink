@@ -22,7 +22,7 @@ log = getLogger(__name__)
 
 @pluginmatcher(
     name="live",
-    pattern=re.compile(r"https?://go\.lnk\.lt/live-tv/\S+/live-(?P<channel>.+?)/player"),
+    pattern=re.compile(r"https?://go\.lnk\.lt/live-tv/[^/]+/live-(?P<channel>.+?)/player"),
 )
 class LNK(Plugin):
     _URL_TOKEN = "https://go.lnk.lt/tiesiogiai"
