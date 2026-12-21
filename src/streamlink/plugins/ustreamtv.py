@@ -157,7 +157,7 @@ class UStreamTVWsClient(WebsocketClient):
         self.cluster = cluster
         self.password = password
         self.app_id_param = app_id_param
-        self.app_version = app_version
+        self._app_version = app_version
 
         super().__init__(session, self._get_url(), origin="https://www.ustream.tv")
 
@@ -198,7 +198,7 @@ class UStreamTVWsClient(WebsocketClient):
         args = {
             "type": "viewer",
             "appId": self.app_id_param,
-            "appVersion": self.app_version,
+            "appVersion": self._app_version,
             "rsid": f"{randint(0, 10_000_000_000):x}:{randint(0, 10_000_000_000):x}",
             "rpin": f"_rpin.{randint(0, 1_000_000_000_000_000)}",
             "referrer": self.referrer,
