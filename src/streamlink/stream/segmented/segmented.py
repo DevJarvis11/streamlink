@@ -264,9 +264,7 @@ class SegmentedStreamWorker(AwaitableMixin, NamedThread, Generic[TSegment, TResu
         Should be overridden by the inheriting class.
         """
 
-        return
-        # noinspection PyUnreachableCode,PyTypeChecker
-        yield  # type: ignore[ty:invalid-yield]
+        yield from ()
 
     def run(self) -> None:
         self._queue_last = now()
