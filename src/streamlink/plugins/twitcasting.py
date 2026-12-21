@@ -120,7 +120,7 @@ class TwitCasting(Plugin):
 
         params = {}
         if password := self.options.get("password"):
-            params |= {"word": hashlib.md5(password.encode()).hexdigest()}
+            params |= {"word": hashlib.md5(password.encode(), usedforsecurity=False).hexdigest()}
 
         if websocket:
             yield from self._get_streams_websocket(websocket["streams"], params)
