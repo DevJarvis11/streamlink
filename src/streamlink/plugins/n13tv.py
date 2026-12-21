@@ -18,7 +18,7 @@ log = getLogger(__name__)
 
 
 @pluginmatcher(
-    re.compile(r"https?://(?:www\.)?13tv\.co\.il/(live|.*?/)"),
+    re.compile(r"https?://(?:www\.)?13tv\.co\.il/(live|[^/]*/)"),
 )
 class N13TV(Plugin):
     api_url = "https://13tv-api.oplayer.io/api/getlink/"
