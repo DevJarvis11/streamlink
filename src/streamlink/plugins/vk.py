@@ -42,7 +42,7 @@ class VK(Plugin):
                 if not res.headers.get("X-WAF-Backend-Status"):
                     log.debug("Getting WAF cookie")
                     cookie = res.cookies.get(self.HASH_COOKIE)
-                    key = md5(cookie.encode("utf-8")).hexdigest()
+                    key = md5(cookie.encode("utf-8"), usedforsecurity=False).hexdigest()
                     res.headers["Location"] = update_qsd(res.headers["Location"], qsd={"key": key})
                     return res
                 elif res.headers.get("X-WAF-Backend-Status") == "challenge_success":
