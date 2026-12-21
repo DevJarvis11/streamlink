@@ -212,7 +212,9 @@ class TestNum:
             assert num(int, **operators)(value) == value
 
     def test_hashable(self):
-        assert hash(num(int, ge=1)) == hash(num(int, ge=1))
+        left = hash(num(int, ge=1))
+        right = hash(num(int, ge=1))
+        assert left == right
         assert hash(num(float, ge=1.0)) == hash(num(float, ge=1.0))
         assert hash(num(int, ge=1)) != hash(num(int, gt=1))
         assert hash(num(int, ge=1)) != hash(num(int, le=1))
