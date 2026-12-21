@@ -139,7 +139,9 @@ class TestCountry:
         two = l10n.Country("DE", "DEU", "276", "Germany", "Federal Republic of Germany")
         mapping = {one: "1", two: "2"}
         assert one is not two
-        assert mapping[one] is mapping[two]
+        value_one = mapping[one]
+        value_two = mapping[two]
+        assert value_one is value_two
 
     def test_country_compare(self):
         assert l10n.Country("AA", "AAA", "001", "Test") == l10n.Country("AA", "AAA", "001", "Test")
