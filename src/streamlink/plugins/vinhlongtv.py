@@ -34,13 +34,13 @@ class VinhLongTV(Plugin):
         date = now.strftime("%Y%m%d")
         time = now.strftime("%H%M%S")
         dtstr = f"{date}{time}"
-        dthash = md5(dtstr.encode()).hexdigest()
+        dthash = md5(dtstr.encode(), usedforsecurity=False).hexdigest()
         key_value = f"{dthash[:3]}{dthash[-3:]}"
         key_access = f"{self._API_KEY_DATE}{date}{self._API_KEY_TIME}{time}{self._API_KEY_SECRET}{key_value}"
 
         return {
             "X-SFD-Date": dtstr,
-            "X-SFD-Key": md5(key_access.encode()).hexdigest(),
+            "X-SFD-Key": md5(key_access.encode(), usedforsecurity=False).hexdigest(),
         }
 
     def _get_streams(self):
