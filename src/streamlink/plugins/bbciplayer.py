@@ -102,7 +102,7 @@ class BBCiPlayer(Plugin):
 
     @classmethod
     def _hash_vpid(cls, vpid):
-        return sha1(cls.hash + str(vpid).encode("utf8")).hexdigest()
+        return sha1(cls.hash + str(vpid).encode("utf8"), usedforsecurity=False).hexdigest()
 
     def find_vpid(self, url, res=None):
         """
