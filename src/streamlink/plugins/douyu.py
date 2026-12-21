@@ -99,8 +99,8 @@ class Douyu(Plugin):
         suffix = "" if is_special == 1 else f"{rid}{ts}"
         f = rand_str
         for _ in range(enc_time):
-            f = hashlib.md5((f + key).encode("utf-8")).hexdigest()
-        return hashlib.md5((f + key + suffix).encode("utf-8")).hexdigest()
+            f = hashlib.md5((f + key).encode("utf-8"), usedforsecurity=False).hexdigest()
+        return hashlib.md5((f + key + suffix).encode("utf-8"), usedforsecurity=False).hexdigest()
 
     def _get_encryption(self, did: str) -> tuple[int, dict] | None:
         schema = validate.Schema(
