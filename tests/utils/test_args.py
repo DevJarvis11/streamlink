@@ -80,7 +80,9 @@ def test_comma_list_filter(options: dict, value: str, expected: list[str]):
 
 def test_comma_list_filter_hashable():
     assert hash(comma_list_filter(["1", "2"])) != hash(comma_list_filter(["1", "2", "3"]))
-    assert hash(comma_list_filter(["1", "2"], unique=True)) == hash(comma_list_filter(["1", "2"], unique=True))
+    a = comma_list_filter(["1", "2"], unique=True)
+    b = comma_list_filter(["1", "2"], unique=True)
+    assert hash(a) == hash(b)
     assert hash(comma_list_filter(["1", "2"], unique=True)) != hash(comma_list_filter(["1", "2"], unique=False))
 
 
