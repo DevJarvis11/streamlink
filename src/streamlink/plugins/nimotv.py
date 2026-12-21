@@ -50,7 +50,7 @@ class NimoTV(Plugin):
         now = int(time() * 1000)
         seqid = uid + now
         prefix = b64decode(unquote(fm).encode()).decode().split("_")[0]
-        secret = md5(f"{prefix}_{uid}_{stream_name}_{seqid}_{ws_time}".encode()).hexdigest()
+        secret = md5(f"{prefix}_{uid}_{stream_name}_{seqid}_{ws_time}".encode(), usedforsecurity=False).hexdigest()
         return {
             "wsSecret": secret,
             "seqid": seqid,
